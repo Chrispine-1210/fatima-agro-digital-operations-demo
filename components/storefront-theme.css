@@ -1,0 +1,454 @@
+/* Public storefront surfaces. Operational forms retain plain, readable panels. */
+.storefront .sf-nav a[aria-current="page"] {
+  color: #254b30;
+  text-decoration: underline;
+  text-decoration-color: #a7b38a;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 2px;
+}
+
+.storefront .sf-product-card {
+  transition: border-color .15s ease, box-shadow .15s ease;
+  overflow: hidden;
+}
+.storefront .sf-product-card:focus-within,
+.storefront .sf-product-card:hover {
+  border-color: #9fb091;
+  box-shadow: 0 5px 20px #24442b0b;
+}
+.storefront .sf-product-card .sf-icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.storefront .sf-stock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sf-stock > span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #4f7851;
+}
+.sf-stock.sf-stock-unavailable > span { background: #9e783a; }
+.storefront .sf-in-cart {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-top: 1px solid #e2e8dc;
+  padding-top: 12px;
+  margin-top: 14px;
+  color: #365b36;
+  font-size: 11px;
+  font-weight: 600;
+  min-height: 35px;
+}
+.sf-in-cart > svg { width: 14px; height: 14px; flex-shrink: 0; }
+.sf-in-cart > svg:last-child { margin-left: auto; }
+.sf-discovery { margin-bottom: 28px; }
+.sf-discovery .sf-filterbar { padding: 22px; align-items: end; background: #eef2e7; }
+.sf-discovery .sf-search { position: relative; }
+.sf-discovery .sf-search svg { top: 34px; width: 18px; height: 18px; }
+.sf-discovery .sf-search input { padding-right: 42px; }
+.sf-discovery .sf-search input::-webkit-search-cancel-button { display: none; }
+.sf-clear-search {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #3e5e42;
+}
+.sf-discovery .sf-clear-search svg { position: static; margin: auto; }
+.sf-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 0;
+}
+.sf-category-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #d7dfd1;
+  border-radius: 4px;
+  color: #415741;
+  font-size: 12px;
+  min-height: 42px;
+  padding: 8px 13px;
+}
+.sf-category-chips button[aria-pressed="true"] { color: #fff; background: #315d3a; border-color: #315d3a; }
+.sf-category-chips button span { font-size: 10px; opacity: .8; }
+.sf-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 8px 0 16px;
+  border-bottom: 1px solid #dce3d5;
+}
+.sf-results-toolbar p { font-size: 13px; margin: 0; overflow-wrap: anywhere; }
+.sf-results-toolbar > div { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.sf-stock-toggle { display: flex; align-items: center; gap: 9px; font-size: 12px; min-height: 44px; }
+.sf-stock-toggle input { width: 17px; height: 17px; accent-color: #315d3a; }
+.sf-reset-filters { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: #335d39; font-size: 12px; min-height: 44px; padding: 5px 0; text-decoration: underline; text-underline-offset: 3px; }
+.sf-reset-filters svg { width: 15px; height: 15px; }
+.sf-buying-note { display: flex; align-items: flex-start; gap: 15px; margin: 34px 0 0; padding: 20px; background: #f0f3e9; border: 1px solid #dce3d3; border-radius: 4px; }
+.sf-buying-note > svg { width: 22px; flex-shrink: 0; color: #527545; }
+.sf-buying-note p { font-size: 12px; margin: 0; flex: 1; }
+.sf-buying-note .sf-text-link { font-size: 12px; white-space: normal; }
+.sf-related-products { margin-top: 35px; }
+.sf-related-products .sf-section-heading h2 { font-size: 25px; }
+.sf-cart-heading { margin-bottom: 0; align-items: start; gap: 15px; }
+.sf-cart-heading h2 { margin-bottom: 4px; }
+.sf-cart-heading p { margin: 0; font-size: 12px; }
+.sf-cart-heading .sf-text-link { font-size: 12px; white-space: normal; }
+.storefront .sf-cart-line { grid-template-columns: minmax(0,1fr) minmax(130px,150px) auto; gap: 16px; }
+.sf-cart-line > a { overflow-wrap: anywhere; }
+.sf-cart-quantity { display: flex; flex-direction: column; gap: 7px; }
+.sf-cart-quantity > label { font-size: 10px; color: #5c7059; }
+.sf-quantity-stepper { display: flex; align-items: center; border: 1px solid #bdccb7; border-radius: 3px; background: white; overflow: hidden; }
+.sf-quantity-stepper button { border: 0; background: #f6f8f2; width: 38px; min-height: 44px; flex-shrink: 0; color: #335c38; display: grid; place-items: center; }
+.sf-quantity-stepper button svg { width: 15px; height: 15px; }
+.storefront .sf-quantity-stepper input { border: 0; padding-inline: 2px; text-align: center; width: 50px; appearance: textfield; -moz-appearance: textfield; }
+.sf-quantity-stepper input::-webkit-inner-spin-button, .sf-quantity-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.sf-quantity-save { background: none; border: 0; min-height: 32px; font-size: 11px; color: #315d3a; text-decoration: underline; text-underline-offset: 3px; padding: 0; text-align: center; }
+.sf-quantity-save:disabled { text-decoration: none; opacity: .5; }
+.sf-quantity-error { color: #914b34!important; }
+.storefront .sf-remove-item { min-height: 38px; grid-column: 1 / -1; margin-top: -10px; }
+.sf-fulfilment-hint { font-size: 12px!important; background: #f0f4e9; padding: 13px 15px; margin: 0!important; border-left: 3px solid #8fa477; }
+.sf-order-filters { display: grid; grid-template-columns: 1fr minmax(170px,.5fr); gap: 18px; margin-block: 22px 18px; }
+.sf-unread-count { display: inline-grid; place-items: center; margin-left: 6px; min-width: 19px; height: 19px; border-radius: 50%; background: #315b39; color: white; font-size: 10px; }
+.sf-order-no-results { padding: 30px 0; }
+.sf-order-no-results h3 { margin-top: 0; }
+.sf-next-step { display: flex; align-items: flex-start; gap: 18px; background: #edf3e5; border: 1px solid #cfddc2; border-left: 3px solid #6a8a55; padding: 25px; margin: 20px 0; border-radius: 4px; }
+.sf-next-step > svg { flex: 0 0 23px; height: 23px; color: #527448; margin-top: 3px; }
+.sf-next-step h2 { margin: 0 0 10px; font-size: 22px; }
+.sf-next-step p { font-size: 13px; margin-bottom: 12px; }
+.sf-next-step .sf-text-link { font-size: 12px; min-height: 35px; }
+@media(max-width:1100px) {
+  .storefront .sf-cart-line { grid-template-columns: minmax(0,1fr) 135px; }
+  .storefront .sf-cart-line > b { grid-column: 1; text-align: left; }
+}
+@media(max-width:560px) {
+  .sf-discovery .sf-filterbar { padding: 15px; }
+  .sf-category-chips { gap: 6px; }
+  .sf-category-chips button { font-size: 11px; padding: 7px 10px; }
+  .sf-results-toolbar { gap: 6px; }
+  .sf-results-toolbar > div { width: 100%; justify-content: space-between; gap: 8px; }
+  .sf-buying-note { flex-wrap: wrap; padding: 17px; }
+  .sf-buying-note p { flex-basis: calc(100% - 40px); }
+  .sf-buying-note .sf-text-link { margin-left: 37px; }
+  .sf-order-filters { grid-template-columns: 1fr; gap: 13px; }
+  .sf-next-step { padding: 20px; gap: 12px; }
+  .sf-next-step h2 { font-size: 21px; }
+  .storefront .sf-cart-line { gap: 13px; grid-template-columns: minmax(0,1fr) 130px; }
+  .sf-cart-heading { align-items: start; }
+  .storefront .sf-card-bottom { align-items: flex-end; }
+  .storefront .sf-card-bottom strong { font-size: 12px; }
+  .storefront .sf-card-bottom strong small { max-width: 75px; line-height: 1.5; }
+  .storefront .sf-product-card .sf-icon-button { min-width: 40px; min-height: 44px; }
+}
+@media(prefers-reduced-motion: reduce) { .storefront .sf-product-card { transition: none; } }
+.storefront {
+  --sf-ivory: #f6f3e9;
+  --sf-sage: #e7eedf;
+  --sf-gold: #b69b4e;
+  background: #f8faf6;
+}
+
+.storefront .sf-header {
+  background: #fffef9;
+}
+
+.storefront .sf-hero {
+  background: var(--sf-ivory);
+  gap: 32px;
+}
+
+.storefront .sf-hero-copy {
+  background: url('/images/brand/seedling-lines.svg') no-repeat right bottom / 190px;
+}
+
+.storefront .sf-hero-photo {
+  border-radius: 6px;
+  border: 1px solid #d6dfd0;
+}
+
+.storefront .sf-service-strip {
+  background: var(--sf-sage);
+  border-color: #d1ddca;
+  border-radius: 0 0 6px 6px;
+}
+
+.storefront .sf-service-strip > div {
+  border-color: #c7d5bd;
+}
+
+.storefront .sf-catalogue-section {
+  background: linear-gradient(180deg, #f8faf6, #edf2e7);
+  border-bottom: 1px solid #dce5d5;
+}
+
+.storefront .sf-product-card {
+  background: #fff;
+  border-color: #d7e1d1;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #173a2610;
+}
+
+.storefront .sf-about-band {
+  background: var(--sf-sage) url('/images/brand/field-contours.svg') no-repeat right center / cover;
+  border: 1px solid #d4dfc9;
+  border-radius: 6px;
+}
+
+.storefront .sf-about-band li > span {
+  color: #59714b;
+}
+
+.storefront .sf-journal-section {
+  background: #fffefb;
+  border-block: 1px solid #e6e2d4;
+  margin-block: 32px;
+}
+
+.storefront .sf-guide img {
+  border-radius: 6px;
+  border: 1px solid #e1e5da;
+}
+
+.storefront .sf-feedback-band {
+  background: linear-gradient(90deg, #174c3c 0%, #174c3cfa 58%, #174c3ce8 100%),
+    url('/images/harvest-detail.jpg') right center / cover;
+  color: #fffef5;
+  border: 1px solid #174c3c;
+  border-left: 4px solid var(--sf-gold);
+  border-radius: 6px;
+}
+
+.storefront .sf-feedback-band p {
+  color: #e2eadd;
+}
+.storefront .sf-feedback-band .sf-eyebrow {
+  color: #d8e4bf;
+}
+
+.storefront .sf-feedback-band .sf-btn {
+  background: #f7f4e8;
+  color: #174c3c !important;
+  border-color: #f7f4e8;
+}
+
+.storefront .sf-feedback-band .sf-btn:hover {
+  background: #e7eedf;
+  border-color: #e7eedf;
+}
+
+/* Real agriculture photographs provide context, never store-location claims. */
+.storefront .sf-page-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 260px;
+  max-width: none;
+  margin-bottom: 32px;
+  padding: 44px 48px;
+  border: 1px solid #dce3d3;
+  border-radius: 6px;
+  background-color: var(--sf-ivory);
+  background-image: linear-gradient(90deg, #f6f3e9 0%, #f6f3e9 55%, #f6f3e900 83%),
+    url('/images/farm-field.jpg');
+  background-position: center, right center;
+  background-size: cover;
+}
+
+.storefront .sf-page-banner-harvest {
+  background-image: linear-gradient(90deg, #f6f3e9 0%, #f6f3e9 55%, #f6f3e900 83%),
+    url('/images/harvest-detail.jpg');
+}
+
+.storefront .sf-page-banner-produce {
+  background-image: linear-gradient(90deg, #f6f3e9 0%, #f6f3e9 55%, #f6f3e900 83%),
+    url('/images/crop-care.jpg');
+}
+
+.storefront .sf-banner-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .26;
+  background: url('/images/brand/field-contours.svg') no-repeat left bottom / 58% auto;
+}
+
+.storefront .sf-banner-copy {
+  position: relative;
+  min-width: 0;
+}
+
+.storefront .sf-page-banner .sf-banner-copy {
+  width: 62%;
+}
+
+.storefront .sf-page-banner h1 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  max-width: 590px;
+}
+
+.storefront .sf-page-banner p {
+  max-width: 520px;
+  margin-bottom: 0;
+  color: #52685b;
+}
+
+.storefront .sf-service-section {
+  margin-top: 32px;
+  padding: 36px;
+  padding-inline: 32px !important;
+  background: linear-gradient(110deg, #e7eedf, #eef3e7);
+  border: 1px solid #d3dfc9;
+  border-radius: 6px;
+}
+
+.storefront .sf-service-card {
+  border: 1px solid #d3dfc9;
+  border-top: 3px solid #607d53;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #173a2609;
+}
+
+.storefront .sf-service-card-care { background: #fffefa; }
+.storefront .sf-service-card-sales { background: #f7f4e9; border-top-color: #9d8341; }
+.storefront .sf-service-card-fulfilment { background: #f3f8ee; border-top-color: #38654c; }
+
+.storefront .sf-service-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.storefront .sf-service-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  background: #e4ecd9;
+  color: #174c3c;
+  border: 1px solid #cdddbf;
+  border-radius: 6px;
+}
+
+.storefront .sf-service-mark svg { width: 23px; height: 23px; }
+.storefront .sf-service-number { margin-bottom: 0; padding-top: 9px; }
+.storefront .sf-service-card-sales .sf-service-mark { background: #ece4ca; border-color: #ded1a8; }
+
+.storefront .sf-place-card {
+  background: linear-gradient(#edf3e8f7, #edf3e8f7),
+    url('/images/harvest-detail.jpg') center / cover;
+  border-color: #d2dfc7;
+}
+
+.storefront .sf-collection-card { background: #f8f5e9; border-color: #e3ddc6; }
+.storefront .sf-delivery-card { background: #edf4e9; border-color: #d5e2cc; }
+.storefront .sf-enquiry-card { background: #fff; border-color: #d7e1d1; }
+
+.storefront .sf-career-card {
+  background: #f6f3e9 url('/images/brand/seedling-lines.svg') no-repeat right top / 220px;
+  border-color: #e1dabe;
+}
+
+.storefront .sf-career-details {
+  padding: 22px;
+  background: #fffefb;
+  border: 1px solid #e0ddcd;
+  border-radius: 4px;
+}
+
+.storefront .sf-feedback-invite {
+  background: linear-gradient(145deg, #fff, #edf4e8);
+  border-color: #d2dfc7;
+  border-top: 3px solid #64824f;
+}
+
+.storefront .sf-feedback-empty {
+  background: #f8f5e9 url('/images/brand/field-contours.svg') no-repeat right bottom / 250px;
+  border-color: #e1dcc8;
+}
+
+.storefront.sf-view-account,
+.storefront.sf-view-cart { background: #f3f6f0; }
+
+.storefront .sf-footer {
+  background: #143c30;
+  color: #f8f6eb;
+  border-top: 3px solid var(--sf-gold);
+}
+
+.storefront .sf-footer p,
+.storefront .sf-footer .sf-brand small,
+.storefront .sf-footer-bottom { color: #d2e0d0; }
+.storefront .sf-footer h3 { color: #f8f6eb; }
+.storefront .sf-footer a:hover { color: #e5cf87; }
+.storefront .sf-footer .sf-brand > span { background: #e7eedf; border-color: #cad8bd; color: #174c3c; }
+.storefront .sf-footer-bottom { border-top-color: #426353; }
+.storefront .sf-footer a:focus-visible,
+.storefront .sf-feedback-band a:focus-visible { outline-color: #e5cf87; }
+
+@media (max-width: 800px) {
+  .storefront .sf-page-banner { padding: 36px 30px; min-height: 250px; }
+  .storefront .sf-page-banner .sf-banner-copy { width: 68%; }
+  .storefront .sf-service-section { padding: 28px; padding-inline: 24px !important; }
+  .storefront .sf-hero { gap: 24px; }
+}
+
+@media (max-width: 560px) {
+  .storefront .sf-page-banner {
+    padding: 28px 24px 180px;
+    min-height: 0;
+    background-position: center, right bottom;
+    background-size: cover, 100% auto;
+    background-repeat: no-repeat;
+    background-image: linear-gradient(180deg, #f6f3e9 0%, #f6f3e9 calc(100% - 155px), #f6f3e900 calc(100% - 135px)),
+      url('/images/farm-field.jpg');
+  }
+  .storefront .sf-page-banner-harvest {
+    background-image: linear-gradient(180deg, #f6f3e9 0%, #f6f3e9 calc(100% - 155px), #f6f3e900 calc(100% - 135px)),
+      url('/images/harvest-detail.jpg');
+  }
+  .storefront .sf-page-banner-produce {
+    background-image: linear-gradient(180deg, #f6f3e9 0%, #f6f3e9 calc(100% - 155px), #f6f3e900 calc(100% - 135px)),
+      url('/images/crop-care.jpg');
+  }
+  .storefront .sf-page-banner .sf-banner-copy { width: 100%; }
+  .storefront .sf-page-banner h1 { font-size: 34px; }
+  .storefront .sf-banner-art { background-size: 100% auto; }
+  .storefront .sf-service-section { padding: 24px 18px; padding-inline: 18px !important; }
+  .storefront .sf-career-card { background-size: 150px; }
+  .storefront .sf-career-details { padding: 18px; }
+  .storefront .sf-hero-copy { background-size: 130px; }
+  .storefront .sf-feedback-band { background-position: center, right bottom; }
+}
+
+@media print, (forced-colors: active) {
+  .storefront :is(.sf-hero-copy, .sf-about-band, .sf-feedback-band, .sf-page-banner,
+    .sf-place-card, .sf-career-card, .sf-feedback-empty) { background-image: none; }
+  .storefront .sf-banner-art { display: none; }
+  .storefront .sf-page-banner { padding-bottom: 28px; }
+  .storefront .sf-page-banner .sf-banner-copy { width: 100%; }
+  .storefront :is(.sf-footer, .sf-feedback-band) { background: Canvas; color: CanvasText; }
+  .storefront :is(.sf-footer, .sf-feedback-band) :is(p, h3, small, .sf-footer-bottom, .sf-eyebrow) { color: CanvasText; }
+}
